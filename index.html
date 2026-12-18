@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хронологія революції: 4 етапи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#ffffff; --bg-2:#fff2f2; --bar-bg:#fde3e3; --surface:#ffffff; --surface-2:#fff4f4; --border:#f6d2d2;
+  --text:#1d1d1f; --muted:#6b5b5d; --accent:#e8231f; --accent-2:#f45a4b; --accent-ink:#ffffff;
+  --accent-soft:#ffe8e8; --serif:#d01c1c; --num:#f08a86; --dot:rgba(232,35,31,.10);
+  --ok:#159a55; --ok-soft:#ecf9f1; --bad:#c96a00; --bad-soft:#fff6e6;
+  --shadow:0 6px 22px rgba(232,35,31,.08); --track:rgba(255,255,255,.35); --star:#e8231f;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#160c0d; --bg-2:#1f1012; --bar-bg:#3a1c1f; --surface:#221315; --surface-2:#2c181b; --border:#47252a;
+    --text:#fbf3f3; --muted:#c7a9ac; --accent-soft:rgba(232,35,31,.18); --serif:#ff7b74; --num:#ff8a85; --dot:rgba(255,120,110,.10);
+    --ok:#3fd18f; --ok-soft:rgba(63,209,143,.12); --bad:#ffb24a; --bad-soft:rgba(255,178,74,.12);
+    --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#160c0d; --bg-2:#1f1012; --bar-bg:#3a1c1f; --surface:#221315; --surface-2:#2c181b; --border:#47252a;
+  --text:#fbf3f3; --muted:#c7a9ac; --accent-soft:rgba(232,35,31,.18); --serif:#ff7b74; --num:#ff8a85; --dot:rgba(255,120,110,.10);
+  --ok:#3fd18f; --ok-soft:rgba(63,209,143,.12); --bad:#ffb24a; --bad-soft:rgba(255,178,74,.12);
+  --shadow:0 6px 22px rgba(0,0,0,.35); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%) fixed;color:var(--text);font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;position:relative}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:180px;background-image:radial-gradient(circle,var(--dot) 2.2px,transparent 2.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);pointer-events:none;z-index:-1}
+.wrap{max-width:680px;margin:0 auto;padding:12px 14px 56px;position:relative;z-index:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* znohub bar */
+.zbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--bar-bg);border-radius:14px;padding:9px 16px;margin-bottom:10px}
+.zleft{display:flex;align-items:center;gap:12px}
+.zdots{display:flex;gap:5px}
+.zdots i{width:8px;height:8px;border-radius:50%;display:block}
+.zdots i:nth-child(1){background:#ef5b55}.zdots i:nth-child(2){background:#f3c04f}.zdots i:nth-child(3){background:#5fc76a}
+.zlogo{display:inline-flex;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--text);line-height:1}
+.zlogo svg{height:19px;width:auto;display:block}
+.zig{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--text);white-space:nowrap}
+.zig svg{width:15px;height:15px;color:var(--accent)}
+.znum{justify-self:end;color:var(--num);font-size:13px;font-weight:500}
+
+/* banner */
+.banner{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;background:linear-gradient(90deg,var(--accent) 0%,#ee3b2f 50%,var(--accent-2) 100%);color:#fff;border-radius:12px;padding:12px 64px;font-weight:700;font-size:clamp(16px,4.4vw,21px);line-height:1.25;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.banner::before,.banner::after{content:"";position:absolute;top:0;bottom:0;width:72px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='14' stroke-linejoin='round'%3E%3Cpath d='M40 4 12 30l28 26'/%3E%3Cpath d='M78 4 50 30l28 26'/%3E%3Cpath d='M116 4 88 30l28 26'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/100% 100%}
+.banner::before{left:0}
+.banner::after{right:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='14' stroke-linejoin='round'%3E%3Cpath d='M4 4l28 26-28 26'/%3E%3Cpath d='M42 4l28 26-28 26'/%3E%3Cpath d='M80 4l28 26-28 26'/%3E%3C/g%3E%3C/svg%3E")}
+.banner .ico{font-size:1.15em;line-height:1;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+
+.topbar{display:flex;justify-content:flex-end;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:var(--surface);border:1px solid var(--border);border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+.pill .sep{color:var(--muted);font-weight:500}
+.pill .dim{color:var(--muted);font-weight:600}
+.pill svg{width:15px;height:15px;flex:none}
+
+/* start */
+.hero{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 18px;box-shadow:0 10px 30px rgba(150,10,15,.18)}
+h1{font-size:clamp(28px,7.4vw,42px);line-height:1.12;font-weight:800;margin:0 0 10px;color:var(--text);letter-spacing:-.01em}
+#sStart > h1{padding-bottom:12px;border-bottom:4px solid var(--accent)}
+.by{font-weight:700;color:var(--accent);margin:0 0 6px;font-size:15px}
+.lead{margin:0 0 20px;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 4px;font-size:19px;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .formula + p{margin-top:8px}
+.formula{font-family:"Noto Serif",Georgia,serif;color:var(--serif);font-size:22px;line-height:1.3}
+
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:17px 20px;font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 22px rgba(232,35,31,.28);transition:transform .08s ease,filter .15s}
+.btn:active{transform:scale(.985)}
+.btn:hover{filter:brightness(1.05)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1.5px solid var(--border);box-shadow:none}
+.btn + .btn{margin-top:10px}
+
+/* score */
+.score{background:linear-gradient(120deg,var(--accent) 0%,var(--accent-2) 100%);color:#fff;border-radius:18px;padding:20px 22px 18px;margin-bottom:14px;box-shadow:0 10px 26px rgba(232,35,31,.25);position:relative;overflow:hidden}
+.score::after{content:"";position:absolute;right:-10px;top:0;bottom:0;width:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='14' stroke-linejoin='round'%3E%3Cpath d='M4 4l28 26-28 26'/%3E%3Cpath d='M42 4l28 26-28 26'/%3E%3Cpath d='M80 4l28 26-28 26'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/100% 100%;opacity:.5;pointer-events:none}
+.score-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.score-label{font-weight:700}
+.score-num{font-weight:800;font-size:44px;line-height:1}
+.score-num small,.result-big small{font-size:17px;font-weight:700;opacity:.8;margin-left:8px}
+.result-big{font-weight:800;font-size:66px;line-height:1}
+.bar{height:9px;border-radius:9px;background:var(--track);margin:14px 0 12px;overflow:hidden;position:relative;z-index:1}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .4s ease}
+.score p{margin:0 0 6px;font-size:15px;font-weight:500;position:relative;z-index:1}
+.score p b{font-weight:800}
+
+/* quiz */
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--muted);font-size:14px;margin-bottom:8px}
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps span{flex:1;height:6px;border-radius:6px;background:var(--bar-bg)}
+.steps span.done{background:var(--accent)}
+.steps span.now{background:var(--accent-2);opacity:.55}
+.task-title{font-size:16px;font-weight:700;margin:0 0 12px;line-height:1.35;color:var(--muted)}
+.quote{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-size:18px;line-height:1.65;color:var(--text);border-left:4px solid var(--accent);padding:2px 0 2px 16px;margin:0}
+.quote-src{display:block;font-family:"Montserrat",sans-serif;font-style:normal;font-size:13px;color:var(--muted);margin-top:10px}
+.map{margin-top:16px;border:2px dashed var(--border);border-radius:14px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);text-align:center;padding:16px;font-size:14px;font-weight:600}
+.map svg{width:34px;height:34px;color:var(--serif)}
+.map img{max-width:100%;border-radius:10px;display:block}
+.map.has-img{border:1px solid var(--border);padding:6px;min-height:0;background:#fff}
+.map.has-img img{cursor:zoom-in}
+.map-fig{margin:16px 0 0}
+.map-fig .map{margin-top:0}
+.map-fig figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+.zoom-hint{font-size:12px;color:var(--muted);margin-top:6px;display:block}
+.credit{display:block;font-size:11px;color:var(--muted);opacity:.75;margin-top:4px}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(30,6,8,.92);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 16px);overflow:auto;cursor:zoom-out}
+.zoom img{max-width:none;width:min(1100px,180vw);height:auto;border-radius:8px;background:#fff}
+
+.options{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:13px 16px;font-weight:700;font-size:16px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .letter{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800}
+.opt[disabled]{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .letter{background:var(--ok)}
+.opt.wrong{border-color:var(--bad);border-style:dashed;background:var(--bad-soft)}
+.opt.wrong .letter{background:var(--bad)}
+
+.explain{border-radius:18px;padding:18px 20px;margin-bottom:14px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+.verdict{font-weight:800;font-size:17px;margin:0 0 6px}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.verdict.ok::before{content:"✅ "} .verdict.bad::before{content:"⚠️ "}
+.explain p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.explain h4{margin:0 0 8px;font-size:15px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--accent-soft);color:var(--serif);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;line-height:1.35}
+
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tower{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}
+.tw-item{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:10px 10px 10px 8px;position:relative;user-select:none;-webkit-user-select:none;box-shadow:var(--shadow)}
+.tw-item.dragging{z-index:2;border-color:var(--accent);box-shadow:0 14px 30px rgba(232,35,31,.22);transition:none}
+.tw-pos{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:15px}
+.handle{flex:none;width:30px;height:40px;display:grid;place-items:center;color:var(--muted);cursor:grab;touch-action:none;border:0;background:none;padding:0}
+.handle svg{width:18px;height:18px}
+.tw-text{flex:1;font-weight:600;font-size:15px;line-height:1.35}
+.tw-year{display:block;font-family:"Noto Serif",Georgia,serif;font-weight:600;color:var(--serif);font-size:15px;margin-top:3px}
+.arrows{display:flex;flex-direction:column;gap:4px;flex:none}
+.arrows button{width:36px;height:30px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);display:grid;place-items:center;padding:0;color:var(--accent)}
+.arrows button[disabled]{opacity:.3;cursor:default}
+.arrows svg{width:16px;height:16px}
+.tw-item.correct{border-color:var(--ok);background:var(--ok-soft)}
+.tw-item.correct .tw-pos{background:var(--ok)}
+.tw-item.wrong{border-color:var(--bad);border-style:dashed;background:var(--bad-soft)}
+.tw-item.wrong .tw-pos{background:var(--bad)}
+.right-order{margin:0;padding-left:22px;color:var(--text);font-size:15px}
+.right-order li{margin-bottom:4px}
+.right-order b{font-family:"Noto Serif",Georgia,serif;color:var(--serif)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.err-card{margin-bottom:14px}
+.err-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.ans-line{font-size:15px;margin:10px 0 4px;font-weight:600}
+.ans-line.bad{color:var(--bad)} .ans-line.ok{color:var(--ok)}
+.empty{text-align:center;padding:28px 22px}
+.empty .formula{font-size:28px;margin-bottom:6px}
+
+.screen[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:420px){
+  .wrap{padding:10px 10px 48px}
+  .zbar{padding:8px 12px;gap:6px}
+  .zleft{gap:8px}
+  .zlogo svg{height:16px}
+  .zig{font-size:11px;gap:4px}
+  .zig svg{width:12px;height:12px}
+  .banner{padding:11px 40px}
+  .banner::before,.banner::after{width:46px}
+  .stats{gap:8px}
+  .stat{padding:12px 10px}
+  .stat b{font-size:19px}
+  .quote{font-size:17px}
+  .tw-text{font-size:14px}
+  .result-big{font-size:56px}
+}
+@media (max-width:340px){ .zig span{display:none} }
+@media (min-width:900px){
+  .wrap{max-width:780px;padding:20px 28px 72px}
+  body{font-size:17px}
+  .card p,.explain p{font-size:16px}
+  .quote{font-size:19px}
+  .tw-text{font-size:16px}
+  .options{grid-template-columns:1fr 1fr}
+  .opt{min-height:72px}
+}
+
+/* ---------- additions ---------- */
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.menu .topbar{margin:0 0 0 auto}
+.menu .pill{white-space:nowrap}
+.mbtn{border:1.5px solid var(--border);background:var(--surface);color:var(--accent);font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;box-shadow:var(--shadow);white-space:nowrap;transition:transform .08s,background .15s;-webkit-tap-highlight-color:transparent}
+.mbtn:active{transform:scale(.95)}
+.mbtn .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px}
+.mbtn .cnt.zero{background:var(--ok)}
+.progress{height:8px;border-radius:8px;background:var(--bar-bg);overflow:hidden;margin-bottom:16px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:8px;transition:width .4s ease}
+.btn,.opt,.lt-btn,.arrows button{-webkit-tap-highlight-color:transparent}
+.btn{border-radius:18px}
+.opt{border-radius:18px;transition:transform .08s,border-color .15s,background .15s}
+.opt:active:not([disabled]){transform:scale(.985)}
+.btn:active:not([disabled]){transform:scale(.98)}
+.markers{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.markers li{position:relative;padding-left:26px;font-size:15px;line-height:1.45;color:var(--muted)}
+.markers li b{color:var(--text)}
+.markers li::before{content:"⚡";position:absolute;left:0;top:0}
+.levels{display:grid;gap:10px;margin-bottom:16px}
+.lvl-row{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.lvl-row .n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--accent-soft)}
+.lvl-row b{display:block;font-size:16px}
+.lvl-row span{color:var(--muted);font-size:14px}
+.lvl-card{text-align:center;padding:26px 20px}
+.lvl-ico{font-size:52px;line-height:1;margin-bottom:6px}
+.lvl-card h2{margin:4px 0 6px;font-size:clamp(22px,6vw,28px);font-weight:800}
+.lvl-card .sub{color:var(--accent);font-weight:700;margin:0 0 8px}
+.lvl-meta{display:inline-block;margin-top:12px;background:var(--accent-soft);color:var(--serif);font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
+.prompt{font-size:18px;font-weight:700;line-height:1.4;margin:0}
+.prompt + .quote{margin-top:14px}
+/* matching */
+.rlist{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.rlist li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.rlist .lt{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--serif);font-weight:800;font-size:14px}
+.mrow{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.mrow .q{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;line-height:1.4;margin-bottom:10px}
+.mrow .q .num{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800;font-size:14px}
+.lts{display:flex;gap:8px;flex-wrap:wrap}
+.lt-btn{width:48px;height:44px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);font-weight:800;font-size:16px;color:var(--text);transition:transform .08s,background .15s}
+.lt-btn:active:not([disabled]){transform:scale(.94)}
+.lt-btn.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
+.lt-btn[disabled]{cursor:default}
+.mrow.correct{border-color:var(--ok);background:var(--ok-soft)}
+.mrow.wrong{border-color:var(--bad);border-style:dashed;background:var(--bad-soft)}
+.mres{margin-top:8px;font-size:14px;font-weight:700}
+.mres.ok{color:var(--ok)} .mres.bad{color:var(--bad)}
+/* mistakes */
+.mist{margin-bottom:14px}
+.mist-tag{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mist-tag span{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--accent-soft);color:var(--serif)}
+.mist-q{font-weight:700;font-size:16px;line-height:1.4;margin:0 0 12px}
+.ans{border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:15px;line-height:1.45}
+.ans b{display:block;font-size:13px;margin-bottom:2px}
+.ans.you{background:var(--bad-soft);border:1px dashed var(--bad)} .ans.you b{color:var(--bad)}
+.ans.right{background:var(--ok-soft);border:1px solid var(--ok)} .ans.right b{color:var(--ok)}
+.why{background:var(--surface-2);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:15px;line-height:1.45}
+.why b{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+.mist .btn{margin-top:6px;font-size:16px;padding:14px}
+.badge{text-align:center;background:linear-gradient(120deg,#16a35a,#3fd18f);color:#fff;border-radius:22px;padding:26px 20px;font-weight:800;font-size:clamp(19px,5vw,24px);line-height:1.3;box-shadow:0 10px 26px rgba(22,154,85,.28);margin-bottom:14px}
+.badge small{display:block;font-size:15px;font-weight:600;opacity:.92;margin-top:6px}
+.closed{text-align:center;padding:22px}
+.closed .big{font-size:44px;line-height:1;margin-bottom:6px}
+/* checklist */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 14px;font-weight:600;font-size:15px}
+.checklist li .st{flex:none;font-size:18px}
+.checklist li.weak{border-color:var(--bad);background:var(--bad-soft)}
+.checklist li em{margin-left:auto;font-style:normal;font-size:13px;color:var(--muted);font-weight:700}
+.sec-title{font-size:18px;font-weight:800;margin:20px 0 10px}
+.lvl-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.final-msg{font-size:15px;color:#fff;opacity:.95;margin:8px 0 0;position:relative;z-index:1}
+/* modal + tables */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(30,6,8,.55);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:820px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 20px);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;position:sticky;top:-18px;background:var(--bg);padding:6px 0;z-index:1}
+.sheet-head h2{margin:0;font-size:20px;font-weight:800}
+.x-btn{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:22px;line-height:1;color:var(--text)}
+.ctable{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:18px;font-size:15px}
+.ctable th{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:14px}
+.ctable td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top;line-height:1.4}
+.ctable td:first-child{font-weight:800;color:var(--accent)}
+.sheet h3{margin:4px 0 8px;font-size:17px;font-weight:800}
+@media (max-width:620px){
+  .ctable thead{display:none}
+  .ctable,.ctable tbody,.ctable tr,.ctable td{display:block;width:100%}
+  .ctable tr{border-top:1px solid var(--border);padding:8px 0}
+  .ctable tr:first-child{border-top:0}
+  .ctable td{border:0;padding:4px 14px}
+  .ctable td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+  .ctable td:first-child{font-size:17px}
+  .ctable td:first-child::before{display:none}
+}
+@media (min-width:720px){.modal{align-items:center;padding:24px}.sheet{border-radius:24px}}
+@media (max-width:420px){
+  .mbtn{font-size:12.5px;padding:8px 10px}
+  .menu .pill{font-size:13px;padding:6px 10px;gap:6px}
+  .lt-btn{width:44px;height:42px}
+  .prompt{font-size:17px}
+}
+/* інтерактивна дошка / великі екрани */
+@media (min-width:1400px){
+  .wrap{max-width:980px}
+  body{font-size:19px}
+  .prompt,.mist-q{font-size:22px}
+  .quote{font-size:22px}
+  .opt{font-size:19px;min-height:86px}
+  .opt .letter{width:42px;height:42px}
+  .btn{font-size:21px;padding:20px}
+  .tw-text{font-size:19px}
+  .mrow .q{font-size:19px}
+  .lt-btn{width:58px;height:52px;font-size:19px}
+  .markers li,.explain p,.card p,.ans,.why{font-size:18px}
+  .banner{font-size:24px}
+}
+.kind{display:inline-block;background:var(--accent-soft);color:var(--serif);font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px;letter-spacing:.02em}
+.mist-tag .btag{background:var(--bc);color:#fff}
+
+/* ---------- хронологія: блоки ---------- */
+.blocks{display:grid;gap:12px;margin-bottom:14px}
+.bcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--border);border-left:8px solid var(--bc);border-radius:20px;padding:16px 16px 16px 14px;box-shadow:var(--shadow);transition:transform .08s,border-color .15s}
+.bcard:active{transform:scale(.985)}
+.bcard:hover{border-color:var(--bc)}
+.bcard .bn{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--bc);color:#fff;font-weight:900;font-size:22px;line-height:1}
+.bcard .bn small{display:block;font-size:10px;font-weight:700;opacity:.9;margin-top:2px}
+.bcard b{display:block;font-size:16px;line-height:1.3}
+.bcard span.meta2{display:block;color:var(--muted);font-size:13px;font-weight:600;margin-top:4px}
+.bcard .arrow{margin-left:auto;flex:none;color:var(--bc);font-size:22px;font-weight:900}
+.marathon{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff;border:0;border-radius:22px;padding:20px;width:100%;text-align:left;box-shadow:0 10px 26px rgba(232,35,31,.28);display:flex;gap:14px;align-items:center;margin-bottom:10px;transition:transform .08s}
+.marathon:active{transform:scale(.985)}
+.marathon .big{font-size:34px;line-height:1}
+.marathon b{display:block;font-size:19px;font-weight:900}
+.marathon span{display:block;font-size:14px;opacity:.95;margin-top:3px;font-weight:600}
+.small-mode{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px dashed var(--border);border-radius:18px;padding:14px 16px;margin-bottom:16px;font-weight:700}
+.small-mode .big{font-size:26px}
+.small-mode span{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.modes{display:grid;gap:12px;margin-bottom:14px}
+.mode{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow);transition:transform .08s}
+.mode:active{transform:scale(.985)}
+.mode .big{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--accent-soft)}
+.mode b{display:block;font-size:17px}
+.mode span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bhead{border-radius:20px;padding:18px;color:#fff;background:var(--bc);margin-bottom:14px;box-shadow:var(--shadow)}
+.bhead small{display:block;font-weight:800;opacity:.9;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.bhead b{display:block;font-size:clamp(19px,5vw,24px);line-height:1.25;margin-top:4px}
+.btag{display:inline-flex;align-items:center;gap:6px;background:var(--bc);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px}
+.card .date-ask{font-size:clamp(22px,6vw,30px);font-weight:900;color:var(--accent);margin:8px 0 0;line-height:1.2}
+.card .ev-ask{font-size:clamp(19px,5vw,24px);font-weight:800;line-height:1.3;margin:10px 0 0;color:var(--text)}
+.hintbox{background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.45}
+.hintbox b{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+.sort4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.sort4 .opt{flex-direction:column;align-items:flex-start;gap:6px;border-left:6px solid var(--bc);min-height:96px;font-size:14px;line-height:1.3}
+.sort4 .opt .letter{background:var(--bc)!important;color:#fff;width:36px;height:36px}
+.sort4 .opt small{color:var(--muted);font-weight:600;font-size:12px}
+.sort4 .opt.correct{border-color:var(--ok);border-left-color:var(--ok)} .sort4 .opt.wrong{border-left-color:var(--bad)}
+/* шпаргалка */
+.cblocks{display:grid;gap:14px}
+.cblock{border-radius:20px;overflow:hidden;border:1.5px solid var(--bc);background:var(--surface);box-shadow:var(--shadow)}
+.cblock h3{margin:0;background:var(--bc);color:#fff;padding:12px 16px;font-size:16px;line-height:1.3}
+.cblock h3 small{display:block;font-size:12px;opacity:.9;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.cblock ol{list-style:none;margin:0;padding:6px 0}
+.cblock li{display:grid;grid-template-columns:30px minmax(110px,38%) 1fr;gap:10px;padding:8px 14px;border-top:1px solid var(--border);font-size:14px;line-height:1.4;align-items:start}
+.cblock li:first-child{border-top:0}
+.cblock li .no{font-weight:900;color:var(--bc)}
+.cblock li .dt{font-weight:800;color:var(--bc)}
+@media (max-width:520px){.cblock li{grid-template-columns:26px 1fr}.cblock li .ev{grid-column:2}}
+@media (min-width:900px){.cblocks{grid-template-columns:1fr 1fr}.sheet{max-width:1100px}}
+@media (min-width:1400px){.card .date-ask{font-size:40px}.card .ev-ask{font-size:30px}.bcard b{font-size:20px}.mode b{font-size:21px}.sort4 .opt{font-size:18px;min-height:120px}.cblock li{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="zbar">
+    <div class="zleft"><span class="zdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="zlogo" role="img" aria-label="znohub."><svg aria-hidden="true" viewBox="0 0 1099 250"><path fill="currentColor" fill-rule="evenodd" d="M1058.5 181.0 L1049.5 183.5 L1043.5 187.5 L1038.5 193.0 L1035.0 199.5 L1033.5 206.5 L1034.0 216.5 L1036.5 223.0 L1040.5 229.0 L1048.0 235.0 L1056.5 238.0 L1067.0 238.0 L1076.0 234.5 L1079.5 232.0 L1085.0 226.0 L1088.5 219.0 L1089.5 214.5 L1089.5 204.5 L1086.0 195.0 L1079.0 187.0 L1071.0 182.5 L1065.0 181.0Z M677.5 75.0 L677.0 75.5 L677.0 174.5 L678.5 184.5 L683.0 198.5 L688.5 209.0 L694.5 217.0 L703.5 225.5 L715.0 233.0 L727.5 238.0 L739.0 240.5 L753.0 241.0 L758.0 240.5 L768.0 238.0 L774.5 235.5 L784.5 230.0 L793.0 224.0 L798.0 219.5 L799.0 219.5 L800.5 221.0 L809.5 234.0 L813.0 238.0 L821.5 238.0 L822.5 237.0 L822.5 76.0 L822.0 75.0 L781.5 75.0 L781.0 75.5 L781.0 171.0 L778.5 179.0 L772.5 188.5 L764.0 196.0 L757.5 199.0 L752.0 200.0 L743.0 199.5 L737.5 198.0 L732.5 195.5 L724.0 187.0 L719.5 178.0 L718.0 172.0 L718.0 75.5 L717.5 75.0Z M394.5 76.0 L378.5 81.0 L365.0 88.5 L358.5 93.5 L348.5 103.5 L345.5 107.5 L338.5 119.0 L336.0 124.5 L336.0 126.0 L333.5 132.0 L333.5 134.0 L332.5 135.5 L330.5 150.0 L330.5 158.5 L331.5 168.0 L336.0 184.0 L341.5 195.0 L348.5 205.0 L353.0 210.0 L365.0 220.0 L369.5 223.0 L379.5 228.0 L381.0 228.0 L386.5 230.5 L395.0 232.0 L396.5 233.0 L402.0 233.0 L408.0 234.0 L423.0 233.0 L438.0 229.0 L450.5 223.0 L456.0 219.5 L464.0 213.0 L474.0 202.0 L481.0 191.0 L487.0 175.5 L489.5 162.0 L489.5 146.5 L488.5 143.0 L488.5 139.5 L483.5 123.0 L477.0 111.0 L468.0 99.5 L456.0 89.0 L444.0 82.0 L442.5 82.0 L441.5 81.0 L430.0 77.0 L427.5 77.0 L425.5 76.0 L418.5 75.0 L402.0 75.0Z M399.0 108.0 L403.5 108.5 L407.5 111.0 L437.5 137.5 L440.0 139.0 L441.5 141.0 L444.0 142.5 L447.5 147.0 L447.5 148.5 L448.5 150.0 L448.5 155.5 L446.5 160.0 L407.0 198.0 L402.0 200.5 L396.0 200.0 L393.0 198.5 L390.5 196.0 L388.0 190.0 L389.0 184.5 L390.0 182.5 L420.5 153.0 L394.5 130.5 L390.0 126.0 L389.0 124.0 L388.0 118.5 L389.5 114.0 L394.0 109.5Z M10.5 74.5 L10.0 75.0 L10.0 115.5 L10.5 116.0 L76.5 116.0 L77.0 115.5 L78.0 116.5 L74.5 124.0 L58.5 151.5 L58.5 152.5 L56.5 155.0 L56.0 157.0 L54.0 159.5 L47.5 172.0 L45.5 174.5 L42.5 181.0 L34.5 194.0 L31.5 200.5 L23.5 213.5 L23.0 215.5 L18.5 222.5 L11.0 236.0 L10.5 238.0 L145.0 238.0 L145.5 237.5 L145.5 197.5 L145.0 197.0 L78.0 197.0 L77.0 196.0 L84.5 182.5 L86.0 181.0 L86.5 179.0 L90.0 173.5 L90.0 172.5 L91.0 172.0 L95.0 163.5 L96.5 162.0 L101.0 153.0 L105.5 146.0 L106.0 144.0 L107.5 142.5 L112.0 133.5 L113.5 132.0 L117.0 124.5 L118.5 123.0 L145.0 75.0 L144.0 74.5Z M170.0 74.5 L169.5 75.0 L169.5 238.0 L210.0 238.0 L210.5 237.0 L210.5 140.5 L211.0 137.0 L215.0 128.0 L217.0 125.0 L222.5 119.5 L229.0 115.5 L237.5 113.0 L249.5 113.5 L258.0 117.0 L261.0 119.0 L267.5 125.5 L272.5 135.5 L273.5 139.5 L273.5 237.0 L274.0 238.0 L314.5 238.0 L315.0 237.0 L315.0 143.5 L314.5 143.0 L314.5 136.5 L312.0 123.5 L309.0 115.5 L305.0 107.5 L298.0 97.5 L288.0 87.5 L280.5 82.0 L269.0 76.0 L257.5 72.5 L247.5 71.0 L237.5 71.0 L223.0 73.5 L215.5 76.0 L214.5 77.0 L213.0 77.0 L206.0 80.5 L193.0 90.0 L179.0 74.5Z M851.5 10.0 L851.5 163.0 L853.5 177.0 L857.0 188.0 L861.5 198.0 L871.0 212.0 L883.5 224.0 L891.5 229.5 L903.5 235.5 L905.0 235.5 L911.0 238.0 L913.0 238.0 L914.5 239.0 L929.5 241.0 L946.5 240.5 L963.0 236.5 L977.0 230.0 L988.5 222.0 L997.5 213.0 L1005.5 202.0 L1011.5 190.0 L1016.0 175.0 L1016.5 168.5 L1017.5 165.0 L1017.5 145.5 L1016.5 142.0 L1016.5 138.0 L1012.5 123.5 L1006.5 110.5 L998.0 98.0 L987.0 87.0 L976.0 79.5 L968.0 75.5 L955.5 71.0 L939.0 68.5 L930.5 68.5 L921.5 70.0 L913.5 72.0 L903.0 77.0 L894.5 84.5 L893.5 84.5 L892.5 83.5 L892.5 11.0 L893.0 10.5 L892.5 10.0Z M929.0 110.5 L943.5 111.0 L950.5 113.5 L957.0 117.0 L962.0 121.0 L968.5 128.5 L973.0 137.0 L975.5 145.0 L976.5 153.0 L975.5 165.0 L972.5 174.0 L969.0 180.5 L966.5 184.0 L959.5 191.0 L956.0 193.5 L949.5 197.0 L940.5 199.5 L929.0 199.5 L924.0 198.5 L914.5 194.5 L909.5 191.0 L902.5 184.0 L899.0 179.0 L895.5 171.5 L893.0 161.0 L893.0 149.0 L896.5 137.0 L902.0 127.5 L908.5 120.5 L914.5 116.0 L923.0 112.0Z M504.5 10.0 L504.5 237.5 L505.0 238.0 L545.0 238.0 L546.0 237.0 L545.5 236.5 L545.5 143.0 L547.0 135.0 L552.0 125.5 L557.5 120.0 L562.0 117.0 L571.5 113.5 L583.0 113.5 L589.5 115.5 L597.0 120.0 L602.5 125.5 L604.5 128.5 L608.5 138.5 L609.0 142.5 L608.5 144.0 L608.5 237.5 L609.0 238.0 L649.5 238.0 L650.0 237.5 L650.0 139.5 L647.5 125.0 L641.0 109.0 L632.5 97.0 L624.0 88.5 L619.0 84.5 L608.5 78.5 L595.0 73.5 L586.5 72.0 L569.5 72.0 L557.0 75.5 L546.5 81.5 L545.5 80.0 L545.5 11.0 L546.0 10.5 L545.5 10.0Z"/></svg></span></div>
+    <div class="zig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>yanina_znohub_hist</span></div>
+    <div class="znum" id="zNum">1</div>
+  </header>
+  <div class="menu">
+    <button class="mbtn" id="mistBtn">Мої помилки <span class="cnt zero" id="mistCnt">0</span></button>
+    <button class="mbtn" id="cheatBtn">Шпаргалка: 4 блоки 📅</button>
+    <div class="topbar">
+      <div class="pill" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="var(--star)" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+        <span id="pillScore">0</span><span class="dim">/ <span id="pillMax">0</span></span>
+        <span class="sep">·</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+        <span id="pillTime">0:00</span>
+      </div>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+
+  <!-- HOME -->
+  <section class="screen" id="sHome">
+    <h1>Хронологія Української революції</h1>
+    <p class="by">Тренажер від куратора Znohub</p>
+    <p class="lead">1917–1921 рр.: 4 етапи, 25 дат. Обери блок, щоб відпрацювати конкретний етап, або пройди повний марафон.</p>
+    <button class="marathon" id="marBtn"><span class="big">🔥</span><div><b>Повний марафон по всіх 4 блоках (25 дат)</b><span>Снайпер дат + хронологічні вежі + розподіл за блоками</span></div></button>
+    <button class="small-mode" id="sortBtn"><span class="big">🗂️</span><div>Розподіл за 4 блоками<span>Швидке сортування 12 подій за етапами</span></div></button>
+    <div class="banner"><span class="ico">📅</span>Обери блок</div>
+    <div class="blocks" id="blockList"></div>
+  </section>
+
+  <!-- BLOCK MENU -->
+  <section class="screen" id="sBlock" hidden>
+    <div class="bhead" id="bHead"></div>
+    <div class="modes">
+      <button class="mode" data-mode="a"><span class="big">🎯</span><div><b>Снайпер дат</b><span id="mA"></span></div></button>
+      <button class="mode" data-mode="b"><span class="big">⏳</span><div><b>Хронологічна вежа</b><span>2 вежі по 4 події · кнопки «Вгору / Вниз»</span></div></button>
+      <button class="mode" data-mode="ab"><span class="big">💪</span><div><b>Обидва режими поспіль</b><span>Спершу снайпер, потім вежі</span></div></button>
+    </div>
+    <button class="btn ghost" id="bBack">← До вибору блоків</button>
+  </section>
+
+  <!-- INTRO -->
+  <section class="screen" id="sIntro" hidden>
+    <div class="banner"><span class="ico" id="inIco"></span><span id="inBanner"></span></div>
+    <div class="card lvl-card">
+      <div class="lvl-ico" id="inIco2"></div>
+      <h2 id="inTitle"></h2>
+      <p class="sub" id="inSub"></p>
+      <span class="lvl-meta" id="inMeta"></span>
+    </div>
+    <button class="btn" id="inGo">Почати</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="sQuiz" hidden>
+    <div class="meta"><span id="qMeta"></span><span id="qRound"></span></div>
+    <div id="qBody"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="sResult" hidden>
+    <div class="banner"><span class="ico">🏆</span><span id="rTitle">Готово</span></div>
+    <div class="score">
+      <div class="score-row"><span class="score-label">Твій результат</span><span class="result-big" id="rScore">0</span></div>
+      <div class="bar"><i id="rBar"></i></div>
+      <p id="rRank"></p>
+      <p class="final-msg" id="rMsg"></p>
+    </div>
+    <div class="lvl-stats" id="rModes"></div>
+    <div class="stats" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><b id="rTime">0:00</b><span>Час</span></div>
+      <div class="stat"><b id="rErr">0</b><span>Завдань з помилками</span></div>
+    </div>
+    <h3 class="sec-title">Чек-лист блоків</h3>
+    <ul class="checklist" id="rCheck"></ul>
+    <div style="height:18px"></div>
+    <div id="rAction"></div>
+    <button class="btn ghost" id="rAgain">Пройти ще раз</button>
+    <button class="btn ghost" id="rHome">До вибору блоків</button>
+  </section>
+
+  <!-- MISTAKES -->
+  <section class="screen" id="sMist" hidden>
+    <div class="banner"><span class="ico">🛠️</span>Робота над помилками</div>
+    <div id="mBody"></div>
+    <button class="btn ghost" id="mBack">Повернутися</button>
+  </section>
+</div>
+
+<!-- CHEAT -->
+<div class="modal" id="cheat" hidden role="dialog" aria-modal="true" aria-labelledby="cheatTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="cheatTitle">Шпаргалка: 4 блоки 📅</h2><button class="x-btn" id="cheatClose" aria-label="Закрити">×</button></div>
+    <div class="cblocks" id="cheatBody"></div>
+  </div>
+</div>
+
+<script>
+/* ===================== 25 ДАТ — ТОЧНО ЗА СПИСКОМ КУРАТОРА =====================
+   date — дата (як у списку), text — подія (як у списку), q — коротке формулювання для питання,
+   key — для сортування, hint — підказка-асоціація */
+const BLOCKS = [
+  { n:1, title:"Початок Української революції (1917 р.)", short:"1917 р.", ico:"🌱", color:"#e8231f" },
+  { n:2, title:"Революційні події 1917–1918 рр. Українська Держава П. Скоропадського", short:"1917–1918 рр.", ico:"⚔️", color:"#ef7d14" },
+  { n:3, title:"Розгортання революційних подій у 1918–1919 рр. Директорія УНР. ЗУНР", short:"1918–1919 рр.", ico:"🤝", color:"#2f6fe0" },
+  { n:4, title:"Боротьба за відновлення державності (1919–1921 рр.)", short:"1919–1921 рр.", ico:"❄️", color:"#13955a" }
+];
+
+const EVENTS = [
+  { id:1, b:1, key:191703.0, date:"Березень 1917 р.", text:"Утворення Української Центральної Ради (УЦР).", q:"Утворення Української Центральної Ради (УЦР)",
+    hint:"Березень — весна революції: Рада народилася першою." },
+  { id:2, b:1, key:191703.5, date:"Весна 1917 р.", text:"Українізація армії.", q:"Українізація армії",
+    hint:"Весною 1917 р. солдати-українці почали творити власні частини — «весна в шинелях»." },
+  { id:3, b:1, key:191704.0, date:"Квітень 1917 р.", text:"Всеукраїнський національний конгрес.", q:"Всеукраїнський національний конгрес",
+    hint:"Квітень: конгрес «переобрав» і зміцнив Центральну Раду — через місяць після її створення." },
+  { id:4, b:1, key:191706.0, date:"Червень 1917 р.", text:"I Універсал УЦР.", q:"I Універсал УЦР",
+    hint:"Червень — перший Універсал, автономія: «І» = 1-й місяць літа." },
+  { id:5, b:1, key:191707.0, date:"Липень 1917 р.", text:"II Універсал УЦР.", q:"II Універсал УЦР",
+    hint:"Липень — «ІІ» = другий місяць літа, компроміс із Тимчасовим урядом." },
+  { id:6, b:1, key:191711.0, date:"Листопад 1917 р.", text:"III Універсал УЦР (після Жовтневого перевороту).", q:"III Універсал УЦР (після Жовтневого перевороту)",
+    hint:"Спершу Жовтневий переворот у Петрограді, потім — у листопаді — III Універсал і УНР." },
+  { id:7, b:2, key:191712.0, date:"Грудень 1917 — травень 1918 рр.", text:"Перша радянсько-українська війна (у грудні 1917 р. у Харкові проголосили радянську владу).", q:"Перша радянсько-українська війна",
+    hint:"Почалася в грудні 1917 р.: у Харкові проголосили радянську владу. Закінчилася навесні 1918 р." },
+  { id:8, b:2, key:191801.22, date:"22 січня 1918 р.", text:"IV Універсал УЦР (незалежність УНР).", q:"IV Універсал УЦР (незалежність УНР)",
+    hint:"22 січня — день незалежності (IV Універсал, 1918) і день Злуки (1919): одна дата, два роки!" },
+  { id:9, b:2, key:191801.29, date:"29 січня 1918 р.", text:"Бій під Крутами + повстання на заводі «Арсенал».", q:"Бій під Крутами + повстання на заводі «Арсенал»",
+    hint:"Через тиждень після IV Універсалу: Крути та «Арсенал» — 29 січня." },
+  { id:10, b:2, key:191802.0, date:"Лютий 1918 р. (за старим календарем — січень)", text:"Брестський мирний договір.", q:"Брестський мирний договір",
+    hint:"Лютий за новим стилем = січень за старим: Брест іде одразу після IV Універсалу й Крут." },
+  { id:11, b:2, key:191804.0, date:"Весна 1918 р.", text:"Похід Петра Болбочана на Крим.", q:"Похід Петра Болбочана на Крим",
+    hint:"Весна 1918 р.: Болбочан іде на Крим ще за УЦР — до гетьманського перевороту." },
+  { id:12, b:2, key:191804.29, date:"29 квітня 1918 р.", text:"Хліборобський конгрес — прихід до влади П. Скоропадського (Українська Держава).", q:"Хліборобський конгрес — прихід до влади П. Скоропадського (Українська Держава)",
+    hint:"29 квітня — кінець весни і кінець УЦР: хлібороби проголошують гетьмана." },
+  { id:13, b:2, key:191811.0, date:"Листопад 1918 р.", text:"Створення Української академії наук (УАН).", q:"Створення Української академії наук (УАН)",
+    hint:"Наприкінці гетьманату, у листопаді 1918 р., — головний культурний здобуток Скоропадського." },
+  { id:14, b:3, key:191811.01, date:"1 листопада 1918 р.", text:"«Листопадовий зрив» (чин) у Львові.", q:"«Листопадовий зрив» (чин) у Львові",
+    hint:"Листопадовий зрив — 1 листопада: саме слово «листопадовий» підказує місяць." },
+  { id:15, b:3, key:191811.13, date:"13 листопада 1918 р.", text:"Проголошення Західноукраїнської Народної Республіки (ЗУНР).", q:"Проголошення Західноукраїнської Народної Республіки (ЗУНР)",
+    hint:"Спершу зрив (1-го), потім ЗУНР (13-го), наступного дня — Директорія (14-го)." },
+  { id:16, b:3, key:191811.14, date:"14 листопада 1918 р.", text:"Утворення Директорії УНР.", q:"Утворення Директорії УНР",
+    hint:"ЗУНР — 13, Директорія — 14: дві держави народилися в сусідні дні." },
+  { id:17, b:3, key:191811.5, date:"Листопад 1918 — липень 1919 рр.", text:"Польсько-українська війна (червень–липень 1919 р. — «Чортківська офензива» → перехід УГА за Збруч і злука двох армій).", q:"Польсько-українська війна («Чортківська офензива», перехід УГА за Збруч і злука двох армій)",
+    hint:"Почалася зі Львова в листопаді 1918 р., закінчилася переходом УГА за Збруч улітку 1919 р." },
+  { id:18, b:3, key:191812.0, date:"Грудень 1918 — червень 1919 рр.", text:"Друга радянсько-українська війна.", q:"Друга радянсько-українська війна",
+    hint:"Друга війна — одразу після приходу Директорії: з грудня 1918 р." },
+  { id:19, b:3, key:191901.22, date:"22 січня 1919 р.", text:"Акт Злуки УНР і ЗУНР.", q:"Акт Злуки УНР і ЗУНР",
+    hint:"22 січня, але вже 1919 р.: рівно через рік після IV Універсалу." },
+  { id:20, b:4, key:191908.31, date:"31 серпня 1919 р.", text:"«Київська катастрофа» (захоплення Києва білогвардійцями А. Денікіна).", q:"«Київська катастрофа» (захоплення Києва білогвардійцями А. Денікіна)",
+    hint:"Останній день літа 1919 р. — останній день української влади в Києві." },
+  { id:21, b:4, key:191912.0, date:"Грудень 1919 — травень 1920 рр.", text:"Перший Зимовий похід Армії УНР.", q:"Перший Зимовий похід Армії УНР",
+    hint:"Перший Зимовий — довгий: від грудня 1919 до травня 1920." },
+  { id:22, b:4, key:192004.0, date:"Квітень 1920 р.", text:"Варшавський договір.", q:"Варшавський договір",
+    hint:"Квітень 1920 р.: союз із Польщею підписали, поки ще тривав Перший Зимовий похід." },
+  { id:23, b:4, key:192010.0, date:"Осінь 1920 р.", text:"Наступ більшовиків на Крим проти барона П. Врангеля.", q:"Наступ більшовиків на Крим проти барона П. Врангеля",
+    hint:"Восени 1920 р. більшовики добили білих у Криму — кінець Врангеля." },
+  { id:24, b:4, key:192103.0, date:"Березень (травень) 1921 р.", text:"Ризький мирний договір.", q:"Ризький мирний договір",
+    hint:"Підписано 18 березня 1921 р., ратифіковано навесні 1921 р. — тому в списку також «Травень 1921 — Ризький мир»." },
+  { id:25, b:4, key:192111.0, date:"Листопад 1921 р.", text:"Другий Зимовий похід Армії УНР.", q:"Другий Зимовий похід Армії УНР",
+    hint:"Другий Зимовий — короткий і останній: листопад 1921 р." }
+];
+
+/* пари подій, які не можна змішувати у варіантах (дати перетинаються або однаково «весняні»/«листопадові») */
+const CLASH = [[1,2],[2,3],[11,12],[13,14],[13,15],[13,16],[13,17],[14,17],[15,17],[16,17],[17,18],[17,19],[18,19],[21,22],
+  [7,8],[7,9],[7,10],[7,11],[7,12]];
+
+/* особливо підступні дати-пастки для варіантів */
+const TRAPS = { 8:[19], 19:[8], 9:[12], 12:[9], 14:[15,16], 15:[14,16], 16:[15,14], 21:[25], 25:[21], 22:[24], 24:[22], 10:[8,9], 4:[5], 5:[4], 6:[7] };
+
+/* хронологічні вежі: по 3 на блок (вежа c — запасна, для двійників) */
+const TOWERS = [
+  { id:"1a", b:1, ev:[1,3,4,6] }, { id:"1b", b:1, ev:[2,4,5,6] }, { id:"1c", b:1, ev:[3,4,5,6] },
+  { id:"2a", b:2, ev:[8,9,10,12] }, { id:"2b", b:2, ev:[7,10,11,13] }, { id:"2c", b:2, ev:[7,9,12,13] },
+  { id:"3a", b:3, ev:[14,15,16,19] }, { id:"3b", b:3, ev:[14,16,18,19] }, { id:"3c", b:3, ev:[15,16,18,19] },
+  { id:"4a", b:4, ev:[20,22,24,25] }, { id:"4b", b:4, ev:[20,21,23,25] }, { id:"4c", b:4, ev:[21,23,24,25] }
+];
+const TOWER_TWIN = { a:"c", b:"c", c:"a" };
+
+
+/* ===================== УТИЛІТИ ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const pts = n => n === 1 ? "бал" : (n > 1 && n < 5) ? "бали" : "балів";
+const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+const LETTERS = ["А","Б","В","Г"];
+const EV = Object.fromEntries(EVENTS.map(e => [e.id, e]));
+/* k — неперервна шкала в місяцях, для вибору «сусідніх» дат-дистракторів */
+EVENTS.forEach(e => { const ym = Math.floor(e.key); e.k = Math.floor(ym / 100) * 12 + ym % 100 + Math.min((e.key - ym) * 100 / 31, 0.99); });
+const BL = n => BLOCKS[n-1];
+const TW = Object.fromEntries(TOWERS.map(t => [t.id, t]));
+const clashSet = {};
+CLASH.forEach(([a,b]) => { (clashSet[a] ||= new Set()).add(b); (clashSet[b] ||= new Set()).add(a); });
+const clashes = (a,b) => clashSet[a] && clashSet[a].has(b);
+const bstyle = n => `style="--bc:${BL(n).color}"`;
+const MODE_INFO = {
+  a: { ico:"🎯", title:"Снайпер дат", sub:"Обери точну дату події", },
+  b: { ico:"⏳", title:"Хронологічна вежа", sub:"Розстав 4 події від найдавнішої до найпізнішої" },
+  v: { ico:"🗂️", title:"Розподіл за 4 блоками", sub:"До якого етапу належить подія?" }
+};
+
+/* вибір дистракторів: найближчі за часом події без «конфліктних» дат */
+function pickDistractors(e, n, pool){
+  const ok = pool.filter(x => x.id !== e.id && !clashes(e.id, x.id) && x.date !== e.date);
+  const traps = (TRAPS[e.id] || []).map(id => EV[id]).filter(x => ok.includes(x));
+  const near = ok.filter(x => !traps.includes(x)).sort((a,b) => Math.abs(a.k - e.k) - Math.abs(b.k - e.k)).slice(0, 6);
+  return [...traps.slice(0,1), ...shuffle(near)].slice(0, n);
+}
+
+/* ===================== СХОВИЩЕ ПОМИЛОК ===================== */
+const KEY = "znohub_chrono4_mistakes_v1";
+let memStore = {};
+function loadM(){ try { const v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch(e){ return memStore; } }
+function saveM(m){ memStore = m; try { localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} updateMistCount(); }
+function addMistake(id, rec){ const m = loadM(); m[id] = { ...rec, ts: Date.now() }; saveM(m); }
+function removeMistake(id){ const m = loadM(); delete m[id]; saveM(m); }
+function mistIds(){ const m = loadM(); return Object.keys(m).sort((a,b) => m[a].ts - m[b].ts); }
+function updateMistCount(){ const n = mistIds().length, c = $("mistCnt"); c.textContent = n; c.classList.toggle("zero", n === 0); }
+
+/* ===================== РЕНДЕРИ ===================== */
+function mcq(host, headHtml, opts, answer, explain, onDone){
+  host.innerHTML = `<div class="card">${headHtml}</div>
+    <div class="options" role="group" aria-label="Варіанти відповіді">${opts.map((o,k) =>
+      `<button class="opt" data-k="${k}"><span class="letter">${LETTERS[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div class="after"></div>`;
+  let done = false;
+  host.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    if (done) return; done = true;
+    const k = +b.dataset.k, ok = opts[k] === answer;
+    host.querySelectorAll(".opt").forEach((x,j) => { x.disabled = true; if (opts[j] === answer) x.classList.add("correct"); else if (j === k) x.classList.add("wrong"); });
+    const after = host.querySelector(".after");
+    after.innerHTML = `<div class="explain"><p class="verdict ${ok ? "ok" : "bad"}">${ok ? "Правильно, +1 бал" : "Не зовсім. Правильно: " + esc(answer)}</p>${explain}</div>`;
+    onDone({ got: ok ? 1 : 0, max: 1, your: opts[k], after });
+    after.scrollIntoView({ behavior: smooth(), block: "start" });
+  }));
+}
+const evExplain = e => `<p style="margin:0 0 6px"><b style="color:var(--text)">${esc(e.date)}</b> — ${esc(e.text)}</p>
+  <span class="btag" ${bstyle(e.b)}>${BL(e.b).ico} Блок ${e.b}</span>
+  <div class="hintbox"><b>Підказка-асоціація 💡</b>${esc(e.hint)}</div>`;
+
+/* Режим А: подія → дата */
+function renderSniper(host, e, onDone){
+  const opts = shuffle([e.date, ...pickDistractors(e, 3, EVENTS).map(x => x.date)]);
+  mcq(host, `<span class="btag" ${bstyle(e.b)}>${BL(e.b).ico} Блок ${e.b}</span><p class="ev-ask">${esc(e.q)}</p><p class="hint" style="margin:10px 0 0">Обери точну дату 🎯</p>`,
+    opts, e.date, evExplain(e), r => onDone({ ...r, right: e.date }));
+}
+/* Двійник А: дата → подія */
+function renderDateToEvent(host, e, onDone){
+  const opts = shuffle([e.q, ...pickDistractors(e, 3, EVENTS).map(x => x.q)]);
+  mcq(host, `<p class="prompt">Яка подія відбулася в цей час?</p><p class="date-ask">${esc(e.date)}</p>`,
+    opts, e.q, evExplain(e), r => onDone({ ...r, right: e.q }));
+}
+/* Двійник В: яка подія належить до блоку */
+function renderWhichInBlock(host, e, onDone){
+  const others = shuffle(EVENTS.filter(x => x.b !== e.b)).slice(0, 3);
+  const opts = shuffle([e.q, ...others.map(x => x.q)]);
+  mcq(host, `<span class="btag" ${bstyle(e.b)}>${BL(e.b).ico} Блок ${e.b}</span><p class="ev-ask">«${esc(BL(e.b).title)}»</p><p class="hint" style="margin:10px 0 0">Яка з подій належить до цього блоку?</p>`,
+    opts, e.q, evExplain(e), r => onDone({ ...r, right: e.q }));
+}
+/* Режим В: подія → блок */
+function renderSort(host, e, onDone){
+  host.innerHTML = `<div class="card sort-card" style="text-align:center"><span class="kind">${esc(e.date)}</span><p class="ev-ask">${esc(e.q)}</p><p class="hint" style="margin:10px 0 0">До якого блоку належить подія?</p></div>
+    <div class="sort4">${BLOCKS.map(b => `<button class="opt" data-b="${b.n}" ${bstyle(b.n)}><span class="letter">${b.n}</span><span>${esc(b.short)}<br><small>${esc(b.title)}</small></span></button>`).join("")}</div>
+    <div class="after"></div>`;
+  let done = false;
+  host.querySelectorAll(".sort4 .opt").forEach(btn => btn.addEventListener("click", () => {
+    if (done) return; done = true;
+    const pick = +btn.dataset.b, ok = pick === e.b;
+    host.querySelectorAll(".sort4 .opt").forEach(x => { x.disabled = true; if (+x.dataset.b === e.b) x.classList.add("correct"); else if (x === btn) x.classList.add("wrong"); });
+    const after = host.querySelector(".after");
+    after.innerHTML = `<div class="explain"><p class="verdict ${ok ? "ok" : "bad"}">${ok ? "Правильно, +1 бал" : "Не зовсім. Це блок " + e.b}</p>${evExplain(e)}</div>`;
+    onDone({ got: ok ? 1 : 0, max: 1, your: `Блок ${pick} · ${BL(pick).title}`, right: `Блок ${e.b} · ${BL(e.b).title}`, after });
+    after.scrollIntoView({ behavior: smooth(), block: "start" });
+  }));
+}
+
+const ICON_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';
+const ICON_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const ICON_GRIP = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+/* Режим Б: вежа */
+function renderTower(host, tw, onDone){
+  const evs = tw.ev.map(id => EV[id]).sort((a,b) => a.key - b.key);
+  let order; do { order = shuffle([0,1,2,3]); } while (order.every((v,i) => v === i));
+  let done = false;
+  host.innerHTML = `<div class="card" style="margin-bottom:12px">
+      <span class="btag" ${bstyle(tw.b)}>${BL(tw.b).ico} Блок ${tw.b}</span>
+      <p class="prompt" style="margin-top:10px">Розстав події від найдавнішої до найпізнішої.</p>
+      <p class="hint" style="margin:8px 0 0">Тисни «Вгору / Вниз» або перетягуй за ручку ліворуч. Згори — найдавніша подія.</p>
+    </div>
+    <ol class="tower"></ol>
+    <div class="after"><button class="btn check">Перевірити</button></div>`;
+  const list = host.querySelector(".tower");
+  const draw = () => {
+    list.innerHTML = order.map((i,p) => `<li class="tw-item ${done ? (i === p ? "correct" : "wrong") : ""}" data-id="${i}">
+      ${done ? "" : `<button class="handle" aria-label="Перетягнути">${ICON_GRIP}</button>`}
+      <span class="tw-pos">${p+1}</span>
+      <span class="tw-text">${esc(evs[i].q)}${done ? `<span class="tw-year">${esc(evs[i].date)}</span>` : ""}</span>
+      ${done ? "" : `<span class="arrows"><button data-move="-1" aria-label="Вгору" ${p === 0 ? "disabled" : ""}>${ICON_UP}</button><button data-move="1" aria-label="Вниз" ${p === 3 ? "disabled" : ""}>${ICON_DOWN}</button></span>`}
+    </li>`).join("");
+    if (done) return;
+    list.querySelectorAll("[data-move]").forEach(b => b.addEventListener("click", () => {
+      const id = +b.closest(".tw-item").dataset.id, p = order.indexOf(id), q = p + (+b.dataset.move);
+      if (q < 0 || q > 3) return;
+      [order[p], order[q]] = [order[q], order[p]]; draw();
+      const again = list.querySelector(`[data-id="${id}"] [data-move="${b.dataset.move}"]`);
+      if (again && !again.disabled) again.focus();
+    }));
+  };
+  draw();
+  list.addEventListener("pointerdown", ev => {
+    const h = ev.target.closest(".handle"); if (!h || done) return;
+    const item = h.closest(".tw-item"); ev.preventDefault(); h.setPointerCapture(ev.pointerId);
+    const gap = 10; let startY = ev.clientY; item.classList.add("dragging");
+    const move = e2 => {
+      let dy = e2.clientY - startY; const nx = item.nextElementSibling, pv = item.previousElementSibling;
+      if (nx && dy > nx.offsetHeight / 2 + gap / 2){ list.insertBefore(nx, item); startY += nx.offsetHeight + gap; dy = e2.clientY - startY; }
+      else if (pv && dy < -(pv.offsetHeight / 2 + gap / 2)){ list.insertBefore(item, pv); startY -= pv.offsetHeight + gap; dy = e2.clientY - startY; }
+      item.style.transform = `translateY(${dy}px)`;
+    };
+    const end = () => { h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", end); h.removeEventListener("pointercancel", end);
+      order = [...list.children].map(li => +li.dataset.id); draw(); };
+    h.addEventListener("pointermove", move); h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+  });
+  host.querySelector(".check").addEventListener("click", () => {
+    if (done) return; done = true;
+    const got = order.filter((i,p) => i === p).length; draw();
+    const after = host.querySelector(".after");
+    after.innerHTML = `<div class="explain"><p class="verdict ${got === 4 ? "ok" : "bad"}">${got === 4 ? "Усе на своїх місцях, +4 бали" : `На своєму місці ${got} з 4, +${got} ${pts(got)}`}</p>
+      <h4>Правильна послідовність</h4><ol class="right-order">${evs.map(e => `<li><b>${esc(e.date)}</b> ${esc(e.q)}</li>`).join("")}</ol></div>`;
+    onDone({ got, max: 4, your: order.map((i,p) => `${p+1}. ${evs[i].q}`).join("\n"), right: evs.map((e,p) => `${p+1}. ${e.date} — ${e.q}`).join("\n"), after });
+  });
+}
+
+/* ===================== ПОБУДОВА ЗАБІГУ ===================== */
+let G = null, timerId, lastRun = null;
+function itemsSniper(b){ return shuffle(EVENTS.filter(e => e.b === b)).map(e => ({ kind:"a", id:"a:" + e.id, e, b, sec:`a${b}` })); }
+function itemsTowers(b, list){ return list.map(x => ({ kind:"b", id:"b:" + x, tw: TW[x], b, sec:`b${b}` })); }
+function itemsSort(n){ const picks = BLOCKS.flatMap(bk => shuffle(EVENTS.filter(e => e.b === bk.n)).slice(0, n)); return shuffle(picks).map(e => ({ kind:"v", id:"v:" + e.id, e, b:e.b, sec:"v" })); }
+function buildRun(cfg){
+  if (cfg.type === "block"){
+    const b = cfg.b; let items = [];
+    if (cfg.mode.includes("a")) items = items.concat(itemsSniper(b));
+    if (cfg.mode.includes("b")) items = items.concat(itemsTowers(b, [b + "a", b + "b"]));
+    return items;
+  }
+  if (cfg.type === "sort") return itemsSort(3);
+  let items = [];
+  BLOCKS.forEach(bk => { items = items.concat(itemsSniper(bk.n), itemsTowers(bk.n, [bk.n + "a"])); });
+  return items.concat(itemsSort(3));
+}
+const maxOf = it => it.kind === "b" ? 4 : 1;
+function show(id){ ["sHome","sBlock","sIntro","sQuiz","sResult","sMist"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0,0); }
+function setBar(p, num){ $("progBar").style.width = p + "%"; $("zNum").textContent = num; }
+function updatePill(){ $("pillScore").textContent = G ? G.score : 0; $("pillMax").textContent = G ? G.max : 0; $("pillTime").textContent = fmt(G ? G.seconds : 0); }
+
+function startRun(cfg){
+  lastRun = cfg;
+  const items = buildRun(cfg);
+  G = { cfg, items, pos: 0, score: 0, max: items.reduce((s,i) => s + maxOf(i), 0), seconds: 0, results: {}, sec: null, active: true };
+  updatePill();
+  clearInterval(timerId); timerId = setInterval(() => { if (G && G.active){ G.seconds++; updatePill(); } }, 1000);
+  step();
+}
+function step(){
+  setBar(G.pos / G.items.length * 100, Math.min(G.pos + 1, G.items.length));
+  if (G.pos >= G.items.length) return finish();
+  const it = G.items[G.pos];
+  if (it.sec !== G.sec){ G.sec = it.sec; return intro(it); }
+  renderItem(it);
+}
+function intro(it){
+  const M = MODE_INFO[it.kind];
+  const cnt = G.items.filter(x => x.sec === it.sec).length;
+  $("inIco").textContent = M.ico; $("inIco2").textContent = M.ico;
+  $("inBanner").textContent = it.kind === "v" ? "Усі 4 блоки" : `Блок ${it.b} · ${BL(it.b).short}`;
+  $("inTitle").textContent = M.title;
+  $("inSub").textContent = it.kind === "v" ? M.sub : BL(it.b).title;
+  $("inMeta").textContent = it.kind === "b" ? `${cnt} ${cnt === 1 ? "вежа" : "вежі"} · до 4 балів кожна` : `${cnt} карток · 1 бал за кожну`;
+  show("sIntro");
+}
+function renderItem(it){
+  const inSec = G.items.filter(x => x.sec === it.sec);
+  $("qMeta").textContent = `${MODE_INFO[it.kind].ico} ${MODE_INFO[it.kind].title}: ${inSec.indexOf(it) + 1} з ${inSec.length}`;
+  $("qRound").textContent = it.kind === "v" ? "Усі блоки" : `Блок ${it.b}`;
+  $("qBody").innerHTML = `<div class="banner"><span class="ico">${MODE_INFO[it.kind].ico}</span>${esc(MODE_INFO[it.kind].title)}</div><div id="host"></div>`;
+  show("sQuiz");
+  const done = res => {
+    G.results[it.id] = res.got; G.score += res.got; updatePill();
+    if (res.got < res.max) addMistake(it.id, { your: res.your, right: res.right, b: it.b, kind: it.kind });
+    const last = G.pos === G.items.length - 1, nextSec = !last && G.items[G.pos + 1].sec !== it.sec;
+    res.after.insertAdjacentHTML("beforeend", `<button class="btn" id="nextBtn">${last ? "Побачити результат" : nextSec ? "До наступного етапу" : "Далі"}</button>`);
+    $("nextBtn").addEventListener("click", () => { G.pos++; step(); });
+  };
+  const host = $("host");
+  if (it.kind === "a") renderSniper(host, it.e, done);
+  else if (it.kind === "b") renderTower(host, it.tw, done);
+  else renderSort(host, it.e, done);
+}
+function rankOf(p){ return p >= 90 ? "Головний отаман" : p >= 70 ? "Отаман" : p >= 50 ? "Старшина Армії УНР" : p >= 25 ? "Січовий стрілець" : "Новобранець"; }
+function finish(){
+  G.active = false; clearInterval(timerId); setBar(100, "✓");
+  const pct = Math.round(G.score / G.max * 100);
+  const errs = G.items.filter(it => (G.results[it.id] ?? 0) < maxOf(it));
+  const c = G.cfg;
+  $("rTitle").textContent = c.type === "marathon" ? "Марафон завершено" : c.type === "sort" ? "Розподіл завершено" : `Блок ${c.b} пройдено`;
+  $("rScore").innerHTML = `${G.score}<small>/ ${G.max}</small>`;
+  $("rBar").style.width = pct + "%";
+  $("rRank").innerHTML = `Звання: <b>${rankOf(pct)}</b>. Правильно ${pct}%.`;
+  $("rMsg").textContent = pct === 100 ? "Жодної помилки — ці дати в тебе в кишені 🔥" : pct >= 70 ? "Сильно! Закрий помилки двійниками — і дати твої 💪" : pct >= 40 ? "Основа є. Пройди роботу над помилками й зазирни в шпаргалку 📅" : "Дати підступні, але все вийде. Почни з роботи над помилками 🔄";
+  $("rModes").innerHTML = ["a","b","v"].map(k => {
+    const its = G.items.filter(i => i.kind === k); if (!its.length) return "";
+    const got = its.reduce((s,i) => s + (G.results[i.id] || 0), 0), mx = its.reduce((s,i) => s + maxOf(i), 0);
+    return `<div class="stat"><b>${got}/${mx}</b><span>${MODE_INFO[k].ico} ${MODE_INFO[k].title}</span></div>`;
+  }).join("");
+  $("rTime").textContent = fmt(G.seconds);
+  $("rErr").textContent = errs.length;
+  const used = [...new Set(G.items.map(i => i.b))].sort();
+  $("rCheck").innerHTML = used.map(n => {
+    const bad = errs.filter(i => i.b === n).length;
+    return `<li class="${bad ? "weak" : ""}"><span class="st">${bad ? "⚠️" : "✅"}</span>Блок ${n}. ${esc(BL(n).short)}<em>${bad ? `помилок: ${bad}` : "засвоєно"}</em></li>`;
+  }).join("");
+  renderAction(); show("sResult");
+}
+function renderAction(){
+  const n = mistIds().length;
+  $("rAction").innerHTML = n ? `<button class="btn" id="goRepair">Почати роботу над помилками 🛠️ (${n})</button>`
+    : `<div class="badge">Без жодної помилки — рівень 200 балів! 🏆<small>Список помилок порожній.</small></div>`;
+  if (n) $("goRepair").addEventListener("click", () => startRepair(mistIds()));
+}
+
+/* ===================== РОБОТА НАД ПОМИЛКАМИ ===================== */
+let R = null, backTo = "sHome";
+function itemFromId(id){
+  const [k, x] = id.split(":");
+  if (k === "b") return { kind:"b", id, tw: TW[x], b: TW[x].b };
+  return { kind:k, id, e: EV[+x], b: EV[+x].b };
+}
+function mistTitle(it){
+  if (it.kind === "a") return `🎯 Снайпер дат: «${it.e.q}»`;
+  if (it.kind === "v") return `🗂️ Розподіл: «${it.e.q}»`;
+  return `⏳ Хронологічна вежа · блок ${it.b}`;
+}
+function openMistakes(){
+  const cur = ["sHome","sBlock","sIntro","sQuiz","sResult","sMist"].find(s => !$(s).hidden);
+  if (cur !== "sMist") backTo = cur;
+  if (G && G.active && (cur === "sQuiz" || cur === "sIntro")) G.active = false;
+  R = null;
+  const m = loadM(), ids = mistIds();
+  setBar(0, "🛠");
+  if (!ids.length){
+    $("mBody").innerHTML = `<div class="badge">Без жодної помилки — рівень 200 балів! 🏆<small>Тут з’являтимуться дати, на яких ти помилишся. Вони зберігаються навіть після перезавантаження сторінки.</small></div>`;
+  } else {
+    $("mBody").innerHTML = `<p class="lead" style="text-align:left">Помилок у списку: <b style="color:var(--text)">${ids.length}</b>. Дата зникне, коли правильно розв’яжеш її питання-двійник.</p>
+      <button class="btn" id="repairAll" style="margin-bottom:18px">Почати роботу над помилками 🔄</button>
+      ${ids.map(id => card(itemFromId(id), m[id])).join("")}`;
+    $("repairAll").addEventListener("click", () => startRepair(ids));
+    $("mBody").querySelectorAll("[data-fix]").forEach(b => b.addEventListener("click", () => startRepair([b.dataset.fix])));
+  }
+  show("sMist");
+}
+function card(it, rec){
+  const pre = s => esc(s).replace(/\n/g, "<br>");
+  const hint = it.kind === "b" ? "Дивись на місяці й роки: у кожній вежі події розставляються за початком." : it.e.hint;
+  const rightLabel = it.kind === "a" ? "Правильна дата ✅" : it.kind === "v" ? "Правильний блок ✅" : "Правильна послідовність ✅";
+  const right = it.kind === "a" ? `${it.e.date}` : it.kind === "v" ? `Блок ${it.b} · ${BL(it.b).title} (${it.e.date})` : rec.right;
+  return `<div class="card mist">
+    <div class="mist-tag"><span class="btag" ${bstyle(it.b)}>${BL(it.b).ico} Блок ${it.b}</span><span>${esc(BL(it.b).short)}</span></div>
+    <p class="mist-q">${esc(mistTitle(it))}</p>
+    <div class="ans you"><b>Твоя відповідь ❌</b>${pre(rec.your)}</div>
+    <div class="ans right"><b>${rightLabel}</b>${pre(right)}</div>
+    <div class="why"><b>Підказка-асоціація 💡</b>${esc(hint)}</div>
+    <button class="btn" data-fix="${it.id}">Закріпити питанням-двійником</button>
+  </div>`;
+}
+function startRepair(ids){ R = { ids: ids.slice(), pos: 0, closed: 0 }; repairStep(); }
+function repairStep(){
+  setBar(R.pos / R.ids.length * 100, `${Math.min(R.pos + 1, R.ids.length)}/${R.ids.length}`);
+  if (R.pos >= R.ids.length) return repairDone();
+  const it = itemFromId(R.ids[R.pos]);
+  $("qMeta").textContent = `Двійник ${R.pos + 1} з ${R.ids.length}`;
+  $("qRound").textContent = `Блок ${it.b}`;
+  $("qBody").innerHTML = `<div class="banner"><span class="ico">🛠️</span>Питання-двійник</div><div id="host"></div>`;
+  show("sQuiz");
+  const done = res => {
+    const ok = res.got === res.max;
+    if (ok){ removeMistake(it.id); R.closed++; }
+    const v = res.after.querySelector(".verdict");
+    if (v) v.textContent = v.textContent.replace(/,?\s*\+\d+\s*бал\S*/, "");
+    res.after.insertAdjacentHTML("afterbegin", ok
+      ? `<div class="explain closed" style="border-color:var(--ok)"><div class="big">✅</div><p class="verdict ok" style="margin:0">Помилку закрито — дата зникла зі списку</p></div>`
+      : `<div class="explain"><p class="verdict bad">Помилка ще не закрита</p><p style="margin:0">Перечитай підказку й повернися до неї пізніше — двійник чекатиме в «Моїх помилках».</p></div>`);
+    const last = R.pos === R.ids.length - 1;
+    res.after.insertAdjacentHTML("beforeend", `<button class="btn" id="nextBtn">${last ? "Завершити" : "Наступний двійник"}</button>`);
+    $("nextBtn").addEventListener("click", () => { R.pos++; repairStep(); });
+    res.after.scrollIntoView({ behavior: smooth(), block: "start" });
+  };
+  const host = $("host");
+  if (it.kind === "a") renderDateToEvent(host, it.e, done);
+  else if (it.kind === "v") renderWhichInBlock(host, it.e, done);
+  else { const tid = it.tw.id; renderTower(host, TW[tid.slice(0,-1) + TOWER_TWIN[tid.slice(-1)]], done); }
+}
+function repairDone(){
+  const left = mistIds().length;
+  $("mBody").innerHTML = `<div class="card closed"><div class="big">${left ? "💪" : "🏆"}</div>
+      <h2 style="margin:6px 0">Закрито помилок: ${R.closed} з ${R.ids.length}</h2>
+      <p>${left ? `У списку лишилося: ${left}. Повертайся до них, поки всі не зникнуть.` : "Список помилок порожній!"}</p></div>
+    ${left ? `<button class="btn" id="again">Переглянути помилки, що лишилися</button>` : `<div class="badge">Без жодної помилки — рівень 200 балів! 🏆</div>`}`;
+  if (left) $("again").addEventListener("click", openMistakes);
+  R = null; setBar(100, "✓"); show("sMist");
+}
+
+/* ===================== МЕНЮ ===================== */
+let curBlock = 1;
+$("blockList").innerHTML = BLOCKS.map(b => {
+  const n = EVENTS.filter(e => e.b === b.n).length;
+  return `<button class="bcard" data-b="${b.n}" ${bstyle(b.n)}><span class="bn">${b.n}<small>блок</small></span><div><b>${esc(b.title)}</b><span class="meta2">${b.ico} ${n} дат · ${esc(b.short)}</span></div><span class="arrow">›</span></button>`;
+}).join("");
+$("blockList").querySelectorAll(".bcard").forEach(btn => btn.addEventListener("click", () => {
+  curBlock = +btn.dataset.b; const b = BL(curBlock);
+  $("bHead").setAttribute("style", `--bc:${b.color}`);
+  $("bHead").innerHTML = `<small>Блок ${b.n} · ${esc(b.short)}</small><b>${esc(b.title)}</b>`;
+  $("mA").textContent = `${EVENTS.filter(e => e.b === b.n).length} подій · обери точну дату з 4`;
+  setBar(0, b.n); show("sBlock");
+}));
+document.querySelectorAll(".mode").forEach(btn => btn.addEventListener("click", () => startRun({ type:"block", b: curBlock, mode: btn.dataset.mode })));
+$("bBack").addEventListener("click", () => { show("sHome"); setBar(0, 1); });
+$("marBtn").addEventListener("click", () => startRun({ type:"marathon" }));
+$("sortBtn").addEventListener("click", () => startRun({ type:"sort" }));
+$("inGo").addEventListener("click", () => renderItem(G.items[G.pos]));
+$("rAgain").addEventListener("click", () => startRun(lastRun));
+$("rHome").addEventListener("click", () => { G = null; updatePill(); show("sHome"); setBar(0, 1); });
+$("mistBtn").addEventListener("click", openMistakes);
+$("mBack").addEventListener("click", () => {
+  if (G && (backTo === "sQuiz" || backTo === "sIntro") && G.pos < G.items.length){
+    G.active = true;
+    const it = G.items[G.pos];
+    if (G.results[it.id] !== undefined){ G.pos++; return step(); }
+    if (backTo === "sIntro") intro(it); else renderItem(it);
+    setBar(G.pos / G.items.length * 100, G.pos + 1);
+  } else if (backTo === "sResult" && G){ renderAction(); show("sResult"); setBar(100, "✓"); }
+  else if (backTo === "sBlock"){ show("sBlock"); setBar(0, curBlock); }
+  else { show("sHome"); setBar(0, 1); }
+});
+$("cheatBody").innerHTML = BLOCKS.map(b => `<div class="cblock" ${bstyle(b.n)}><h3><small>Блок ${b.n} ${b.ico}</small>${esc(b.title)}</h3><ol>${
+  EVENTS.filter(e => e.b === b.n).map(e => `<li><span class="no">${e.id}.</span><span class="dt">${esc(e.date)}</span><span class="ev">${esc(e.text)}</span></li>`).join("")}</ol></div>`).join("");
+$("cheatBtn").addEventListener("click", () => { $("cheat").hidden = false; $("cheatClose").focus(); });
+$("cheatClose").addEventListener("click", () => $("cheat").hidden = true);
+$("cheat").addEventListener("click", e => { if (e.target === $("cheat")) $("cheat").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("cheat").hidden = true; });
+updateMistCount(); updatePill(); setBar(0, 1);
+</script>
+</body>
+</html>
